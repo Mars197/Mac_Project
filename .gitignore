@@ -1,0 +1,49 @@
+# Mac_Project global workspace ignores
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.local
+*.key
+*.pem
+*.p12
+
+# Runtime data
+/.agentops/
+/hermes/home/
+
+# Nested project repositories live under projects/ and are managed independently.
+/projects/*/
+!/projects/README.md
+
+# Archived legacy git metadata. Keep on disk, never commit.
+/archives/git/
+
+# Logs and databases
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Dependency and build output
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+.next/
+out/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.sw?

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>ai.hermes.gateway</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/apple/Library/Application Support/Hermes/run-gateway.sh</string>
+    </array>
+    
+    <key>WorkingDirectory</key>
+    <string>/Users/apple/Library/Application Support/Hermes</string>
+    
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/apple/Desktop/Mac_Project/hermes/home/hermes-agent/venv/bin:/Users/apple/Desktop/Mac_Project/hermes/home/hermes-agent/node_modules/.bin:/Users/apple/Desktop/Mac_Project/hermes/home/node/bin:/Users/apple/.local/bin:/Users/apple/.npm-global/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>VIRTUAL_ENV</key>
+        <string>/Users/apple/Desktop/Mac_Project/hermes/home/hermes-agent/venv</string>
+        <key>HERMES_HOME</key>
+        <string>/Users/apple/Desktop/Mac_Project/hermes/home</string>
+    </dict>
+
+    <key>LimitLoadToSessionType</key>
+    <array>
+        <string>Aqua</string>
+        <string>Background</string>
+    </array>
+    
+    <key>RunAtLoad</key>
+    <true/>
+    
+    <key>KeepAlive</key>
+    <true/>
+    
+    <key>StandardOutPath</key>
+    <string>/Users/apple/Library/Logs/Hermes/gateway.log</string>
+    
+    <key>StandardErrorPath</key>
+    <string>/Users/apple/Library/Logs/Hermes/gateway.error.log</string>
+</dict>
+</plist>
