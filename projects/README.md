@@ -11,3 +11,11 @@
 - 新项目统一放在 `projects/<project-name>/`。
 - 每个项目有自己的 README、测试、文档和 release 规则。
 - 每个项目的 `.agentops/`、`.env`、日志、缓存必须忽略。
+- 新项目应通过 `scripts/new-project.sh <project-name> "项目说明"` 创建。
+- 外层 `Mac_Project` 不追踪项目内部源码。
+
+## 新建项目示例
+
+```bash
+scripts/new-project.sh ai-crm "AI CRM 实验项目"
+```

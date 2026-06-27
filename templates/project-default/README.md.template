@@ -1,0 +1,30 @@
+# {{PROJECT_NAME}}
+
+{{PROJECT_DESCRIPTION}}
+
+## 项目结构
+
+```text
+{{PROJECT_NAME}}/
+├─ AGENTS.md
+├─ README.md
+├─ docs/
+├─ design/
+├─ scratch/
+└─ .agentops/
+```
+
+## 文档入口
+
+- `docs/requirements/`：正式需求
+- `docs/specs/`：正式方案
+- `docs/plans/`：执行计划
+- `docs/adr/`：架构决策
+- `docs/architecture/`：架构说明和图
+- `docs/reports/`：验收和复盘
+- `design/`：设计资产
+- `scratch/`：临时草稿，不进 git
+
+## Agent 规则
+
+本项目的 Agent 工作规则见 [AGENTS.md](AGENTS.md)。

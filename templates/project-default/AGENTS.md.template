@@ -1,0 +1,63 @@
+# {{PROJECT_NAME}} 项目 Agent 规则
+
+本文件定义本项目内 Codex/Agent 的工作规则。所有新窗口、新线程进入本项目后，都必须优先遵守本文件。
+
+## 项目定位
+
+项目名：`{{PROJECT_NAME}}`
+
+项目说明：{{PROJECT_DESCRIPTION}}
+
+## 文档路由
+
+先判断“临时/正式”，再选择目录。
+
+### 临时内容
+
+- 临时需求、讨论过程、未确认想法：`scratch/YYYY-MM-DD-topic/notes.md`
+- 临时架构图、草稿 Mermaid：`scratch/YYYY-MM-DD-topic/diagram.mmd`
+- 临时效果图、样式探索：`scratch/YYYY-MM-DD-topic/`
+
+`scratch/` 默认不进 git。只有用户明确要求“沉淀为正式文档”时，才整理到 `docs/` 或 `design/`。
+
+### 正式内容
+
+- 正式需求：`docs/requirements/YYYY-MM-DD-topic.md`
+- 正式方案/spec：`docs/specs/YYYY-MM-DD-topic.md`
+- 执行计划：`docs/plans/YYYY-MM-DD-topic.md`
+- 架构决策：`docs/adr/YYYY-MM-DD-topic.md`
+- 架构说明和 Mermaid 源文件：`docs/architecture/`
+- 验收报告、复盘报告：`docs/reports/`
+- 效果图、样式稿、视觉资产：`design/mockups/`
+- 架构图源文件和导出图：`design/diagrams/`
+
+如果用户只说“输出 md”，但没有说明临时还是正式，默认输出到 `scratch/YYYY-MM-DD-topic/notes.md`。
+
+## 代码和文档规范
+
+- 文档中文优先。
+- 公共说明、README、架构文档必须可读，不写只有 Agent 能懂的短语。
+- 代码注释只写在复杂逻辑、风险边界、恢复逻辑、审计逻辑处。
+- 不为显而易见的赋值写注释。
+- 新增模块必须补充对应文档。
+
+## 安全规则
+
+- 不提交 `.env`。
+- 不提交 `.agentops/`。
+- 不提交 `scratch/`。
+- 不提交日志、缓存、数据库。
+- 不提交 token、API key、OAuth session、cookie。
+
+## 验收规则
+
+完成任何实现前，必须说明：
+
+- 改了什么
+- 为什么改
+- 跑了哪些测试
+- 哪些检查没跑
+- 风险点
+- 后续建议
+
+如果没有运行测试，必须明确说没有运行。

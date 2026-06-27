@@ -11,6 +11,8 @@ Mac_Project/
 ├─ docs/          # 全局规划、架构、路线图
 ├─ inventory/     # 服务清单和账号状态，只放脱敏信息
 ├─ runbooks/      # 本机操作手册和排障步骤
+├─ templates/     # 新项目模板
+├─ scripts/       # 全局自动化脚本
 ├─ hermes/        # Hermes 可见配置入口，home/ 不进 git
 ├─ projects/      # 独立项目仓库，每个项目自己 git init
 └─ archives/      # 迁移归档和旧仓库元数据，git/ 不进 git
@@ -38,6 +40,37 @@ Mac_Project/
 - 不提交 `.agentops/`。
 - 不提交 `archives/git/` 里的旧仓库元数据。
 - `projects/*/` 是独立仓库，外层全局仓库不追踪其内部源码。
+
+## 新建项目
+
+在全局工作区中新建项目时，使用：
+
+```bash
+scripts/new-project.sh project-name "项目说明"
+```
+
+示例：
+
+```bash
+scripts/new-project.sh ai-crm "AI CRM 实验项目"
+```
+
+脚本会：
+
+- 在 `projects/project-name/` 创建项目
+- 套用 `templates/project-default/`
+- 生成项目级 `AGENTS.md`
+- 初始化独立 git 仓库
+- 写入初始提交
+- 更新 `projects/README.md`
+
+## 文档分层
+
+- 临时讨论、未确认草稿：`scratch/`，不进 git
+- 临时收集箱：`inbox/`，不进 git
+- 全局正式文档：`docs/`
+- 项目正式文档：`projects/<project>/docs/`
+- 项目级临时草稿：`projects/<project>/scratch/`，不进 git
 
 ## 当前重点项目
 

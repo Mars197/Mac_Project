@@ -12,6 +12,10 @@
 # Runtime data
 /.agentops/
 /hermes/home/
+/inbox/
+/scratch/
+/tmp/
+/drafts/
 
 # Nested project repositories live under projects/ and are managed independently.
 /projects/*/

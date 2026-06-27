@@ -1,0 +1,48 @@
+# Project local ignores
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.local
+*.key
+*.pem
+
+# Agent runtime and temporary drafts
+/.agentops/
+/scratch/
+/tmp/
+/drafts/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+build/
+.next/
+out/
+
+# Logs and local databases
+logs/
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.sw?
