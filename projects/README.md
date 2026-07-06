@@ -5,6 +5,7 @@
 ## 当前项目
 
 - `local-agentops`：本地优先 AgentOps 框架。
+- `xiaoweiba-wenwen`：小尾巴问问：宠物智能问答微信小程序 MVP
 
 ## 规则
 
