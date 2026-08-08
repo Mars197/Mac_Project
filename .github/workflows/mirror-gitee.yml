@@ -1,0 +1,52 @@
+name: Mirror main to Gitee
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-gitee-main
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    name: Push main and tags to Gitee
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Configure Gitee SSH
+        env:
+          GITEE_SSH_PRIVATE_KEY: ${{ secrets.GITEE_SSH_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+
+          if [ -z "$GITEE_SSH_PRIVATE_KEY" ]; then
+            echo "::error::Missing GITEE_SSH_PRIVATE_KEY repository secret."
+            exit 1
+          fi
+
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$GITEE_SSH_PRIVATE_KEY" > "$HOME/.ssh/id_ed25519"
+          chmod 600 "$HOME/.ssh/id_ed25519"
+          ssh-keyscan -H gitee.com >> "$HOME/.ssh/known_hosts"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Mirror main and tags
+        run: |
+          set -euo pipefail
+          git remote add gitee git@gitee.com:mars6290/mars-mac.git
+          git push gitee HEAD:main
+          git push gitee --tags
